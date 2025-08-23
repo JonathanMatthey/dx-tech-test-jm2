@@ -9,10 +9,10 @@ const description =
 ---
 
 <MainLayout title={title} description={description}>
-  <article class="mx-auto max-w-4xl">
-    <!-- Swagger UI Container with max width -->
-    <div class="px-4 pt-6 pb-8 sm:px-6 lg:px-8">
-      <div id="swagger-ui">
+  <article>
+    <!-- Redoc API Documentation Container -->
+    <div>
+      <div id="redoc-container">
         <!-- Loading state -->
         <div id="loading-placeholder" class="flex items-center justify-center min-h-[400px]">
           <div class="text-center">
@@ -23,37 +23,61 @@ const description =
       </div>
     </div>
 
-    <script>
-      // Lazy load Swagger UI to improve initial page load
-      const loadSwaggerUI = async () => {
-        const [SwaggerUI, _] = await Promise.all([
-          import("swagger-ui-dist/swagger-ui-es-bundle"),
-          import("swagger-ui-dist/swagger-ui.css")
-        ]);
-
-        // Access the JSON data from the script tag
-        const specData = document.getElementById("api-spec")?.textContent;
-        const parsedSpec = specData ? JSON.parse(specData) : null;
-
-        if (parsedSpec) {
-          // Remove loading placeholder
-          const loadingPlaceholder = document.getElementById("loading-placeholder");
-          if (loadingPlaceholder) {
-            loadingPlaceholder.remove();
-          }
+    <script type="module">
+      // Load Redoc from CDN when container becomes visible
+      const loadRedoc = async () => {
+        try {
+          // Load Redoc from CDN
+          const redocScript = document.createElement('script');
+          redocScript.src = 'https://cdn.jsdelivr.net/npm/redoc@2.1.5/bundles/redoc.standalone.js';
           
-          // Initialize Swagger UI
-          SwaggerUI.default({
-            dom_id: "#swagger-ui",
-            spec: parsedSpec,
-            presets: [
-              SwaggerUI.default.presets.apis,
-              SwaggerUI.default.presets.standalone,
-            ],
-            layout: "BaseLayout",
+          // Add to head
+          document.head.appendChild(redocScript);
+
+          // Wait for script to load
+          await new Promise((resolve, reject) => {
+            redocScript.onload = resolve;
+            redocScript.onerror = reject;
           });
-        } else {
-          console.error("API specification not found");
+
+          // Get the API spec data
+          const specData = document.getElementById("api-spec")?.textContent;
+          const parsedSpec = specData ? JSON.parse(specData) : null;
+
+          if (parsedSpec && window.Redoc) {
+            // Remove loading placeholder
+            const loadingPlaceholder = document.getElementById("loading-placeholder");
+            if (loadingPlaceholder) {
+              loadingPlaceholder.remove();
+            }
+
+            // Initialize Redoc with custom styling
+            window.Redoc.init(parsedSpec, {
+              theme: {
+                colors: {
+                  primary: {
+                    main: '#2563eb'
+                  }
+                },
+                typography: {
+                  fontFamily: 'Inter, system-ui, sans-serif',
+                  fontSize: '14px'
+                },
+                sidebar: {
+                  backgroundColor: '#f8fafc',
+                  textColor: '#374151'
+                }
+              },
+              scrollYOffset: 60,
+              hideDownloadButton: false,
+              disableSearch: false,
+              nativeScrollbars: true
+            }, document.getElementById('redoc-container'));
+          } else {
+            throw new Error("API specification not found or Redoc not loaded");
+          }
+        } catch (error) {
+          console.error("Failed to load Redoc:", error);
           const loadingPlaceholder = document.getElementById("loading-placeholder");
           if (loadingPlaceholder) {
             loadingPlaceholder.innerHTML = '<div class="text-center text-red-600">Error loading API documentation</div>';
@@ -61,11 +85,22 @@ const description =
         }
       };
 
-      // Load Swagger UI when the page is loaded
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', loadSwaggerUI);
+      // Use Intersection Observer to load only when container is visible
+      const redocContainer = document.getElementById("redoc-container");
+      if (redocContainer && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              loadRedoc();
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '50px' });
+        
+        observer.observe(redocContainer);
       } else {
-        loadSwaggerUI();
+        // Fallback for older browsers
+        loadRedoc();
       }
     </script>
 
@@ -73,6 +108,7 @@ const description =
     <script
       type="application/json"
       id="api-spec"
+      is:inline
       set:html={JSON.stringify(apiSpec)}
     />
   </article>

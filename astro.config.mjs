@@ -15,16 +15,28 @@ export default defineConfig({
 	base: brandConfig.baseUrl,
 	build: {
 		inlineStylesheets: 'auto',
+		assets: 'assets',
 	},
 	vite: {
 		build: {
 			cssCodeSplit: true,
+			target: 'es2020',
+			minify: 'terser',
 			rollupOptions: {
 				output: {
-					manualChunks: {
-						'swagger-ui': ['swagger-ui-dist']
+					manualChunks: (id) => {
+						// Split vendor dependencies
+						if (id.includes('node_modules')) {
+							return 'vendor';
+						}
 					}
 				}
+			},
+			terserOptions: {
+				compress: {
+					drop_console: true,
+					drop_debugger: true,
+				},
 			}
 		}
 	},
