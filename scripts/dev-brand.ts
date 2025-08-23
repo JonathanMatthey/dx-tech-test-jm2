@@ -8,27 +8,32 @@ import path from 'path';
 const brand = process.argv[2];
 
 if (!brand) {
-    console.error('Please specify a brand: devdocs, swiftdocs, ledgerdocs, or hackathondocs');
+    // Get available brands from filesystem
+    const brandsDir = path.join(process.cwd(), 'brands');
+    const availableBrands = fs.readdirSync(brandsDir)
+        .filter(file => file.endsWith('.json'))
+        .map(file => path.basename(file, '.json'));
+    
+    console.error(`Please specify a brand: ${availableBrands.join(', ')}`);
     console.error('Usage: npm run dev:brand <brand>');
     console.error('Example: npm run dev:brand devdocs');
     process.exit(1);
 }
 
-const validBrands = ['devdocs', 'swiftdocs', 'ledgerdocs', 'hackathondocs'] as const;
-type Brand = typeof validBrands[number];
-
-if (!validBrands.includes(brand.toLowerCase() as Brand)) {
-    console.error(`Invalid brand: ${brand}`);
-    console.error(`Valid brands are: ${validBrands.join(', ')}`);
-    process.exit(1);
-}
-
-// Check if brand config exists
+// Check if brand config exists (this replaces the hardcoded validation)
 const brandPath = path.join(process.cwd(), 'brands', `${brand.toLowerCase()}.json`);
 if (!fs.existsSync(brandPath)) {
-    console.error(`Brand config not found: ${brandPath}`);
+    // Get available brands from filesystem for error message
+    const brandsDir = path.join(process.cwd(), 'brands');
+    const availableBrands = fs.readdirSync(brandsDir)
+        .filter(file => file.endsWith('.json'))
+        .map(file => path.basename(file, '.json'));
+        
+    console.error(`Invalid brand: ${brand}`);
+    console.error(`Valid brands are: ${availableBrands.join(', ')}`);
     process.exit(1);
 }
+
 
 console.log(`🎨 Starting development server for ${brand} brand...`);
 
