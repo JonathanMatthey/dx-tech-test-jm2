@@ -14,19 +14,23 @@ export default defineConfig({
 	site: 'https://example.com',
 	base: brandConfig.baseUrl,
 	build: {
-		inlineStylesheets: 'auto',
+		inlineStylesheets: 'always',
 		assets: 'assets',
 	},
 	vite: {
 		build: {
-			cssCodeSplit: true,
+			cssCodeSplit: false,
 			target: 'es2020',
 			minify: 'terser',
 			rollupOptions: {
 				output: {
 					manualChunks: (id) => {
-						// Split vendor dependencies
+						// Optimize chunking for better performance
 						if (id.includes('node_modules')) {
+							// Split large dependencies
+							if (id.includes('tailwindcss')) {
+								return 'tailwind';
+							}
 							return 'vendor';
 						}
 					}
