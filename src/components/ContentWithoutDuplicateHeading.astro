@@ -11,7 +11,7 @@ const { title, Content } = Astro.props;
   <Content />
 </div>
 
-<script define:vars={{ title }}>
+<script define:vars={{ title }} is:inline>
   // Remove duplicate heading on page load
   document.addEventListener('DOMContentLoaded', () => {
     const normalizedTitle = title?.trim().toLowerCase();

@@ -1,12 +1,14 @@
 ---
 import { SITE_TITLE } from "../consts";
-import { loadBrandConfig } from "../utils/brand.js";
+import { loadBrandConfig } from "../utils/brand";
 
 const brandConfig = loadBrandConfig();
 const baseUrl = brandConfig.baseUrl || "";
+const githubUrl = brandConfig.githubUrl || "https://github.com";
+const brandTitle = brandConfig.title || "Documentation";
 ---
 
-<header class="sticky top-0 z-50 w-full bg-white border-b border-gray-100">
+<header class="sticky top-0 z-50 w-full bg-white border-b-4 border-primary-600">
   <nav class="max-w-7xl mx-auto px-4 h-16 grid grid-cols-3 items-center">
     <!-- Logo -->
     <div>
@@ -75,10 +77,10 @@ const baseUrl = brandConfig.baseUrl || "";
       </button>
       <!-- Desktop social links -->
       <a
-        href="https://github.com/interledger"
+        href={githubUrl}
         target="_blank"
         class="hidden lg:block text-gray-400 hover:text-gray-700"
-        aria-label="Visit Interledger's GitHub organization"
+        aria-label={`Visit ${brandTitle} GitHub repository`}
       >
         <svg class="h-10 w-10" fill="currentColor" viewBox="0 0 24 24">
           <path
@@ -111,10 +113,10 @@ const baseUrl = brandConfig.baseUrl || "";
     </div>
     <div class="px-4 py-3 flex gap-4 justify-center">
       <a
-        href="https://github.com/interledger"
+        href={githubUrl}
         target="_blank"
         class="text-gray-400 hover:text-gray-700"
-        aria-label="Visit Interledger's GitHub organization"
+        aria-label={`Visit ${brandTitle} GitHub repository`}
       >
         <svg class="h-10 w-10" fill="currentColor" viewBox="0 0 24 24">
           <path
