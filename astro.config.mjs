@@ -13,6 +13,21 @@ const brandConfig = loadBrandConfig();
 export default defineConfig({
 	site: 'https://example.com',
 	base: brandConfig.baseUrl,
+	build: {
+		inlineStylesheets: 'auto',
+	},
+	vite: {
+		build: {
+			cssCodeSplit: true,
+			rollupOptions: {
+				output: {
+					manualChunks: {
+						'swagger-ui': ['swagger-ui-dist']
+					}
+				}
+			}
+		}
+	},
 	integrations: [
 		mdx(),
 		sitemap(),
