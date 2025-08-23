@@ -1,0 +1,183 @@
+---
+import { SITE_TITLE } from "../consts";
+import { loadBrandConfig } from "../utils/brand.js";
+
+const brandConfig = loadBrandConfig();
+const baseUrl = brandConfig.baseUrl || "";
+---
+
+<header class="sticky top-0 z-50 w-full bg-white border-b border-gray-100">
+  <nav class="max-w-7xl mx-auto px-4 h-16 grid grid-cols-3 items-center">
+    <!-- Logo -->
+    <div>
+      <a
+        href={baseUrl || "/"}
+        class="font-bold text-xl text-gray-900 hover:text-gray-700"
+      >
+        {SITE_TITLE}
+      </a>
+    </div>
+
+    <!-- Middle column - empty on mobile, navigation on desktop -->
+    <div class="lg:hidden"></div>
+    <div class="hidden lg:flex lg:items-center lg:justify-center lg:gap-8">
+      <a
+        href={`${baseUrl}/api-docs`}
+        class="text-gray-700 hover:text-gray-900 font-semibold">API Docs</a
+      >
+      <a
+        href={`${baseUrl}/tutorials`}
+        class="text-gray-700 hover:text-gray-900 font-semibold">Tutorials</a
+      >
+      <a
+        href={`${baseUrl}/blog`}
+        class="text-gray-700 hover:text-gray-900 font-semibold">Blog</a
+      >
+    </div>
+
+    <!-- Right column - Mobile menu button / Desktop social links -->
+    <div class="flex items-center justify-end gap-4">
+      <!-- Mobile menu button -->
+      <button
+        type="button"
+        id="mobile-menu-button"
+        class="lg:hidden p-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+        aria-label="Open main menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg
+          class="h-6 w-6"
+          id="hamburger-icon"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg
+          class="hidden h-6 w-6"
+          id="close-icon"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+      <!-- Desktop social links -->
+      <a
+        href="https://github.com/interledger"
+        target="_blank"
+        class="hidden lg:block text-gray-400 hover:text-gray-700"
+        aria-label="Visit Interledger's GitHub organization"
+      >
+        <svg class="h-10 w-10" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            fill-rule="evenodd"
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+            clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="hidden lg:hidden" id="mobile-menu">
+    <div class="px-4 pt-2 pb-3 space-y-1 border-b border-gray-100 text-center">
+      <a
+        href={`${baseUrl}/api-docs`}
+        class="block px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+        >API Docs</a
+      >
+      <a
+        href={`${baseUrl}/tutorials`}
+        class="block px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+        >Tutorials</a
+      >
+      <a
+        href={`${baseUrl}/blog`}
+        class="block px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+        >Blog</a
+      >
+    </div>
+    <div class="px-4 py-3 flex gap-4 justify-center">
+      <a
+        href="https://github.com/interledger"
+        target="_blank"
+        class="text-gray-400 hover:text-gray-700"
+        aria-label="Visit Interledger's GitHub organization"
+      >
+        <svg class="h-10 w-10" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            fill-rule="evenodd"
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+            clip-rule="evenodd"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const mobileMenuButton = document.getElementById("mobile-menu-button");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const hamburgerIcon = document.getElementById("hamburger-icon");
+  const closeIcon = document.getElementById("close-icon");
+
+  mobileMenuButton?.addEventListener("click", () => {
+    const isOpen = !mobileMenu?.classList.contains("hidden");
+
+    if (isOpen) {
+      mobileMenu?.classList.add("hidden");
+      hamburgerIcon?.classList.remove("hidden");
+      closeIcon?.classList.add("hidden");
+      mobileMenuButton?.setAttribute("aria-expanded", "false");
+      mobileMenuButton?.setAttribute("aria-label", "Open main menu");
+    } else {
+      mobileMenu?.classList.remove("hidden");
+      hamburgerIcon?.classList.add("hidden");
+      closeIcon?.classList.remove("hidden");
+      mobileMenuButton?.setAttribute("aria-expanded", "true");
+      mobileMenuButton?.setAttribute("aria-label", "Close main menu");
+    }
+  });
+
+  // Close menu when clicking on a link
+  const mobileLinks = mobileMenu?.querySelectorAll("a");
+  mobileLinks?.forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu?.classList.add("hidden");
+      hamburgerIcon?.classList.remove("hidden");
+      closeIcon?.classList.add("hidden");
+      mobileMenuButton?.setAttribute("aria-expanded", "false");
+      mobileMenuButton?.setAttribute("aria-label", "Open main menu");
+    });
+  });
+
+  // Add active state to current page
+  const currentPath = window.location.pathname;
+  const navLinks = document.querySelectorAll(
+    'nav a[href*="/api-docs"], nav a[href*="/tutorials"], nav a[href*="/blog"]'
+  );
+  navLinks.forEach((link) => {
+    const href = link.getAttribute("href");
+    // Check if current path matches the link
+    if (
+      href &&
+      (currentPath === href ||
+        currentPath.endsWith(href.split("/").slice(-1)[0]))
+    ) {
+      link.classList.remove("text-gray-700", "hover:text-gray-900");
+      link.classList.add("text-primary-600");
+    }
+  });
+</script>
