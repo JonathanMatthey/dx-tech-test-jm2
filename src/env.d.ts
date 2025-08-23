@@ -7,4 +7,3 @@ declare global {
     type IntrinsicElements = astroHTML.JSX.IntrinsicElements;
   }
 }
-

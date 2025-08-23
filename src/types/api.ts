@@ -4,14 +4,14 @@ export interface ApiSpec {
     title: string;
     version: string;
     description?: string;
-    license?: { 
-      name: string; 
-      url?: string 
+    license?: {
+      name: string;
+      url?: string;
     };
   };
-  servers?: Array<{ 
-    url: string; 
-    description?: string 
+  servers?: Array<{
+    url: string;
+    description?: string;
   }>;
   paths: Record<string, Record<string, ApiEndpoint>>;
   components?: {
@@ -31,7 +31,7 @@ export interface ApiEndpoint {
 
 export interface ApiParameter {
   name: string;
-  in: 'query' | 'path' | 'header' | 'cookie';
+  in: "query" | "path" | "header" | "cookie";
   description?: string;
   required?: boolean;
   schema: ApiSchema;
@@ -39,21 +39,30 @@ export interface ApiParameter {
 
 export interface ApiResponse {
   description: string;
-  content?: Record<string, {
-    schema: ApiSchema;
-  }>;
-  headers?: Record<string, {
-    description?: string;
-    schema: ApiSchema;
-  }>;
+  content?: Record<
+    string,
+    {
+      schema: ApiSchema;
+    }
+  >;
+  headers?: Record<
+    string,
+    {
+      description?: string;
+      schema: ApiSchema;
+    }
+  >;
 }
 
 export interface ApiRequestBody {
   description?: string;
   required?: boolean;
-  content: Record<string, {
-    schema: ApiSchema;
-  }>;
+  content: Record<
+    string,
+    {
+      schema: ApiSchema;
+    }
+  >;
 }
 
 export interface ApiSchema {

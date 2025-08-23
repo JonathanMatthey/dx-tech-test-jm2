@@ -11,12 +11,12 @@ const description = "API documentation and specifications";
 
 <MainLayout title={title} description={description}>
   <article class="mx-auto max-w-4xl">
-    <Hero 
+    <Hero
       title={apiSpec.info.title}
       subtitle="API Documentation"
       description={`Version ${apiSpec.info.version} • Complete API reference and examples`}
     />
-    
+
     <ApiDocumentation apiSpec={apiSpec} />
   </article>
 </MainLayout>

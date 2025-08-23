@@ -141,12 +141,15 @@ const brandTitle = brandConfig.title || "Documentation";
 
     const toggleMenu = () => {
       const isOpen = !mobileMenu.classList.contains("hidden");
-      
+
       mobileMenu.classList.toggle("hidden", isOpen);
       hamburgerIcon?.classList.toggle("hidden", !isOpen);
       closeIcon?.classList.toggle("hidden", isOpen);
       mobileMenuButton.setAttribute("aria-expanded", String(!isOpen));
-      mobileMenuButton.setAttribute("aria-label", isOpen ? "Open main menu" : "Close main menu");
+      mobileMenuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Open main menu" : "Close main menu"
+      );
     };
 
     mobileMenuButton.addEventListener("click", toggleMenu);
@@ -160,11 +163,16 @@ const brandTitle = brandConfig.title || "Documentation";
 
     // Add active state to current page
     const currentPath = window.location.pathname;
-    const navLinks = document.querySelectorAll('nav a[href*="/api-docs"], nav a[href*="/tutorials"], nav a[href*="/blog"]');
-    
+    const navLinks = document.querySelectorAll(
+      'nav a[href*="/api-docs"], nav a[href*="/tutorials"], nav a[href*="/blog"]'
+    );
+
     navLinks.forEach((link) => {
       const href = link.getAttribute("href");
-      if (href && (currentPath === href || currentPath.endsWith(href.split("/").pop()))) {
+      if (
+        href &&
+        (currentPath === href || currentPath.endsWith(href.split("/").pop()))
+      ) {
         link.classList.remove("text-gray-700", "hover:text-gray-900");
         link.classList.add("text-primary-600");
       }
@@ -172,8 +180,8 @@ const brandTitle = brandConfig.title || "Documentation";
   };
 
   // Initialize when DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initNavigation);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNavigation);
   } else {
     initNavigation();
   }

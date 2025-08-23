@@ -28,5 +28,5 @@ export interface BrandColors {
   hero1: string;
   hero2: string;
   hero3: string;
-  primary: BrandConfig['theme']['primary'];
+  primary: BrandConfig["theme"]["primary"];
 }
