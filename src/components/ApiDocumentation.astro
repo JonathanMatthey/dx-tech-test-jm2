@@ -1,0 +1,173 @@
+---
+interface Props {
+  spec: any;
+  title: string;
+}
+
+const { spec, title } = Astro.props;
+
+// Helper function to get HTTP method color classes with better contrast
+function getMethodClasses(method: string) {
+  switch (method.toLowerCase()) {
+    case "get":
+      return "bg-green-700";
+    case "post":
+      return "bg-blue-700";
+    case "put":
+      return "bg-amber-700";
+    case "delete":
+      return "bg-red-700";
+    case "patch":
+      return "bg-purple-700";
+    default:
+      return "bg-gray-700";
+  }
+}
+
+// Extract endpoints from the spec
+const endpoints = Object.entries(spec.paths || {}).flatMap(
+  ([path, methods]: [string, any]) =>
+    Object.entries(methods).map(([method, details]: [string, any]) => ({
+      method: method.toLowerCase(),
+      path,
+      summary: details.summary || "",
+      description: details.description || "",
+      parameters: details.parameters || [],
+      responses: details.responses || {},
+      operationId: details.operationId || "",
+      tags: details.tags || [],
+    }))
+);
+---
+
+<div class="font-sans">
+  {
+    spec.servers && spec.servers.length > 0 && (
+      <div class="mt-4 p-4 bg-gray-100 rounded-lg text-sm">
+        <strong>Base URL:</strong>{" "}
+        <code class="bg-gray-200 px-2 py-1 rounded font-mono">
+          {spec.servers[0].url}
+        </code>
+      </div>
+    )
+  }
+
+  <div class="flex flex-col gap-8">
+    {
+      endpoints.map((endpoint) => (
+        <div
+          class="border border-gray-200 rounded-xl overflow-hidden shadow-sm"
+          id={endpoint.operationId}
+        >
+          <div class="flex items-center gap-4 px-6 py-4 bg-gray-50 border-b border-gray-200">
+            <span
+              class={`text-white px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider ${getMethodClasses(endpoint.method)}`}
+            >
+              {endpoint.method.toUpperCase()}
+            </span>
+            <span class="font-mono text-lg font-medium text-gray-700">
+              {endpoint.path}
+            </span>
+          </div>
+
+          <div class="p-6">
+            {endpoint.summary && (
+              <h2 class="text-xl font-semibold text-gray-900 mb-2">
+                {endpoint.summary}
+              </h2>
+            )}
+            {endpoint.description && (
+              <p class="text-gray-600 leading-relaxed mb-6">
+                {endpoint.description}
+              </p>
+            )}
+
+            {endpoint.parameters.length > 0 && (
+              <div class="mt-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                  Parameters
+                </h3>
+                <div class="flex flex-col gap-4">
+                  {endpoint.parameters.map((param: any) => (
+                    <div class="flex gap-4 p-4 bg-gray-50 rounded-lg">
+                      <div class="flex-shrink-0 min-w-[150px]">
+                        <code class="bg-gray-200 px-2 py-1 rounded font-mono text-sm">
+                          {param.name}
+                        </code>
+                        {param.required && (
+                          <span class="text-red-600 ml-1">*</span>
+                        )}
+                      </div>
+                      <div class="flex-1">
+                        <span class="inline-block bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full text-xs mr-2">
+                          {param.schema?.type || param.type}
+                        </span>
+                        <span class="inline-block bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full text-xs">
+                          in {param.in}
+                        </span>
+                        {param.description && (
+                          <p class="mt-2 text-gray-600 text-sm">
+                            {param.description}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div class="mt-8">
+              <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                Responses
+              </h3>
+              {Object.entries(endpoint.responses).map(
+                ([code, response]: [string, any]) => (
+                  <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-2">
+                      <span
+                        class={`px-3 py-1 rounded-md text-sm font-semibold ${
+                          code.startsWith("2")
+                            ? "bg-green-100 text-green-700"
+                            : code.startsWith("4")
+                              ? "bg-yellow-100 text-yellow-700"
+                              : code.startsWith("5")
+                                ? "bg-red-100 text-red-700"
+                                : "bg-gray-100 text-gray-700"
+                        }`}
+                      >
+                        {code}
+                      </span>
+                      <span class="text-gray-600">{response.description}</span>
+                    </div>
+                    {response.content &&
+                      Object.entries(response.content).map(
+                        ([mediaType, content]: [string, any]) => (
+                          <div class="mt-3">
+                            <div class="text-sm text-gray-500 mb-2">
+                              {mediaType}
+                            </div>
+                            {content.schema && (
+                              <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto max-w-full w-full break-words"><code class="break-words whitespace-pre-wrap">{JSON.stringify(content.schema, null, 2)}</code></pre>
+                            )}
+                          </div>
+                        )
+                      )}
+                  </div>
+                )
+              )}
+            </div>
+
+            <div class="mt-8">
+              <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                Example Request
+              </h3>
+              <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto max-w-full w-full"><code class="break-all">curl -X {endpoint.method.toUpperCase()} "{spec.servers?.[0]?.url || "https://api.example.com"}{endpoint.path}" \
+  -H "Content-Type: application/json"</code></pre>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
