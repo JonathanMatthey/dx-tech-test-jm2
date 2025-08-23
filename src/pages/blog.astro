@@ -12,7 +12,7 @@ const { title, description, pubDate, author } = frontmatter;
 ---
 
 <MainLayout title={`${title} - ${SITE_TITLE}`} description={description}>
-  <article>
+  <article class="mx-auto max-w-4xl">
     <Hero title={title} description={description}>
       <div class="mt-4 text-sm text-gray-500">
         <FormattedDate date={new Date(pubDate)} />

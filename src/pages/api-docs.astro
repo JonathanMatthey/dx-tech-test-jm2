@@ -1,10 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import Hero from "../components/Hero.astro";
-import ApiDocumentation from "../components/ApiDocumentation.astro";
 import { SITE_TITLE } from "../consts";
-
-// Import the API specification directly
 import apiSpec from "../content/api-specs/api-specification.json";
 
 const title = `${apiSpec.info.title} API - ${SITE_TITLE}`;
@@ -13,37 +9,41 @@ const description =
 ---
 
 <MainLayout title={title} description={description}>
-  <article>
-    <Hero
-      title={`${apiSpec.info.title} API`}
-      subtitle={`Version ${apiSpec.info.version}`}
-      description={apiSpec.info.description}
-    >
-      {
-        apiSpec.info.license && (
-          <div class="mt-4 text-sm text-gray-500">
-            License:{" "}
-            <span class="font-medium text-gray-700">
-              {apiSpec.info.license.name}
-            </span>
-            {apiSpec.info.license.url && (
-              <a
-                href={apiSpec.info.license.url}
-                class="ml-1 text-primary-600 hover:text-primary-700 underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View License
-              </a>
-            )}
-          </div>
-        )
-      }
-    </Hero>
-
-    <!-- Content Section -->
-    <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-      <ApiDocumentation spec={apiSpec} title="" />
+  <article class="mx-auto max-w-4xl">
+    <!-- Swagger UI Container with max width -->
+    <div class="px-4 pt-6 pb-8 sm:px-6 lg:px-8">
+      <div id="swagger-ui"></div>
     </div>
+
+    <script>
+      import SwaggerUI from "swagger-ui-dist/swagger-ui-es-bundle";
+      import "swagger-ui-dist/swagger-ui.css";
+
+      // Access the JSON data from the script tag
+      const specData = document.getElementById("api-spec")?.textContent;
+      const parsedSpec = specData ? JSON.parse(specData) : null;
+
+      if (parsedSpec) {
+        // Initialize Swagger UI
+        SwaggerUI({
+          dom_id: "#swagger-ui",
+          spec: parsedSpec,
+          presets: [
+            SwaggerUI.presets.apis,
+            SwaggerUI.SwaggerUIStandalonePreset,
+          ],
+          layout: "BaseLayout",
+        });
+      } else {
+        console.error("API specification not found");
+      }
+    </script>
+
+    <!-- Pass apiSpec to the client-side script -->
+    <script
+      type="application/json"
+      id="api-spec"
+      set:html={JSON.stringify(apiSpec)}
+    />
   </article>
 </MainLayout>

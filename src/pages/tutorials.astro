@@ -11,7 +11,7 @@ const { title, date, author } = frontmatter;
 ---
 
 <MainLayout title={`${title} - ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
-  <article>
+  <article class="mx-auto max-w-4xl">
     <Hero 
       title={title}
     >
@@ -31,7 +31,7 @@ const { title, date, author } = frontmatter;
     </Hero>
 
     <!-- Content Section -->
-    <div class="mx-auto max-w-4xl px-4 pt-6 pb-8 sm:px-6 lg:px-8">
+    <div class="px-4 pt-6 pb-8 sm:px-6 lg:px-8">
       <div class="prose max-w-none prose-gray prose-headings:text-gray-900 prose-a:text-primary-600 prose-a:hover:text-primary-700 prose-blockquote:border-l-primary-600">
         <ContentWithoutDuplicateHeading title={title} Content={Content} />
       </div>
