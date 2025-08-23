@@ -11,22 +11,27 @@ const { title, Content } = Astro.props;
   <Content />
 </div>
 
-<script define:vars={{ title }} is:inline>
-  // Remove duplicate heading on page load
-  document.addEventListener('DOMContentLoaded', () => {
-    const normalizedTitle = title?.trim().toLowerCase();
-
-    // Look specifically in the content wrapper
-    const contentWrapper = document.querySelector(".content-wrapper");
-    if (!contentWrapper) return;
-
-    const firstH1 = contentWrapper.querySelector("h1");
-    if (!firstH1) return;
-
-    const h1Text = firstH1.textContent?.trim().toLowerCase();
-
-    if (h1Text === normalizedTitle) {
-      firstH1.remove();
-    }
-  });
-</script>
+<style is:global>
+  /* Hide all h1 elements in content to prevent duplicates */
+  .content-wrapper h1,
+  .content-wrapper .prose h1,
+  .prose .content-wrapper h1 {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  
+  /* Hide first child heading of any level */
+  .content-wrapper > *:first-child:is(h1, h2, h3, h4, h5, h6),
+  .content-wrapper .prose > *:first-child:is(h1, h2, h3, h4, h5, h6) {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+</style>
