@@ -1,0 +1,23 @@
+{
+  "title": "SwiftDocs",
+  "baseUrl": "",
+  "accentColor": "#dc2626",
+  "heroColor1": "#dc2626",
+  "heroColor2": "#f97316",
+  "heroColor3": "#8b5cf6",
+  "description": "Fast and efficient documentation for Swift developers",
+  "theme": {
+    "primary": {
+      "50": "#fef2f2",
+      "100": "#fee2e2",
+      "200": "#fecaca",
+      "300": "#fca5a5",
+      "400": "#f87171",
+      "500": "#ef4444",
+      "600": "#dc2626",
+      "700": "#b91c1c",
+      "800": "#991b1b",
+      "900": "#7f1d1d"
+    }
+  }
+}
