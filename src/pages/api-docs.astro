@@ -1,0 +1,49 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/Hero.astro";
+import ApiDocumentation from "../components/ApiDocumentation.astro";
+import { SITE_TITLE } from "../consts";
+
+// Import the API specification directly
+import apiSpec from "../content/api-specs/api-specification.json";
+
+const title = `${apiSpec.info.title} API - ${SITE_TITLE}`;
+const description =
+  apiSpec.info.description || "API documentation and specifications";
+---
+
+<MainLayout title={title} description={description}>
+  <article>
+    <Hero
+      title={`${apiSpec.info.title} API`}
+      subtitle={`Version ${apiSpec.info.version}`}
+      description={apiSpec.info.description}
+    >
+      {
+        apiSpec.info.license && (
+          <div class="mt-4 text-sm text-gray-500">
+            License:{" "}
+            <span class="font-medium text-gray-700">
+              {apiSpec.info.license.name}
+            </span>
+            {apiSpec.info.license.url && (
+              <a
+                href={apiSpec.info.license.url}
+                class="ml-1 text-primary-600 hover:text-primary-700 underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View License
+              </a>
+            )}
+          </div>
+        )
+      }
+    </Hero>
+
+    <!-- Content Section -->
+    <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      <ApiDocumentation spec={apiSpec} title="" />
+    </div>
+  </article>
+</MainLayout>
