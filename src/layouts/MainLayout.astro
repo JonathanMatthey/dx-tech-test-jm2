@@ -11,17 +11,12 @@ interface Props {
 const { title, description } = Astro.props;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} />
   </head>
   <body>
-    <!-- Skip to main content link -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary-600 text-white px-4 py-2 rounded-md z-50">
-      Skip to main content
-    </a>
-    
     <Navigation />
     <main id="main-content" class="min-h-screen" tabindex="-1">
       <slot />
