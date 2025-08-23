@@ -1,115 +1,22 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/Hero.astro";
+import ApiDocumentation from "../components/ApiDocumentation.astro";
 import { SITE_TITLE } from "../consts";
 import apiSpec from "../content/api-specs/api-specification.json";
 
 const title = `${apiSpec.info.title} API - ${SITE_TITLE}`;
-const description =
-  apiSpec.info.description || "API documentation and specifications";
+const description = "API documentation and specifications";
 ---
 
 <MainLayout title={title} description={description}>
-  <article>
-    <!-- Redoc API Documentation Container -->
-    <div>
-      <div id="redoc-container">
-        <!-- Loading state -->
-        <div id="loading-placeholder" class="flex items-center justify-center min-h-[400px]">
-          <div class="text-center">
-            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
-            <p class="text-gray-600">Loading API Documentation...</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script type="module">
-      // Load Redoc from CDN when container becomes visible
-      const loadRedoc = async () => {
-        try {
-          // Load Redoc from CDN
-          const redocScript = document.createElement('script');
-          redocScript.src = 'https://cdn.jsdelivr.net/npm/redoc@2.1.5/bundles/redoc.standalone.js';
-          
-          // Add to head
-          document.head.appendChild(redocScript);
-
-          // Wait for script to load
-          await new Promise((resolve, reject) => {
-            redocScript.onload = resolve;
-            redocScript.onerror = reject;
-          });
-
-          // Get the API spec data
-          const specData = document.getElementById("api-spec")?.textContent;
-          const parsedSpec = specData ? JSON.parse(specData) : null;
-
-          if (parsedSpec && window.Redoc) {
-            // Remove loading placeholder
-            const loadingPlaceholder = document.getElementById("loading-placeholder");
-            if (loadingPlaceholder) {
-              loadingPlaceholder.remove();
-            }
-
-            // Initialize Redoc with custom styling
-            window.Redoc.init(parsedSpec, {
-              theme: {
-                colors: {
-                  primary: {
-                    main: '#2563eb'
-                  }
-                },
-                typography: {
-                  fontFamily: 'Inter, system-ui, sans-serif',
-                  fontSize: '14px'
-                },
-                sidebar: {
-                  backgroundColor: '#f8fafc',
-                  textColor: '#374151'
-                }
-              },
-              scrollYOffset: 60,
-              hideDownloadButton: false,
-              disableSearch: false,
-              nativeScrollbars: true
-            }, document.getElementById('redoc-container'));
-          } else {
-            throw new Error("API specification not found or Redoc not loaded");
-          }
-        } catch (error) {
-          console.error("Failed to load Redoc:", error);
-          const loadingPlaceholder = document.getElementById("loading-placeholder");
-          if (loadingPlaceholder) {
-            loadingPlaceholder.innerHTML = '<div class="text-center text-red-600">Error loading API documentation</div>';
-          }
-        }
-      };
-
-      // Use Intersection Observer to load only when container is visible
-      const redocContainer = document.getElementById("redoc-container");
-      if (redocContainer && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              loadRedoc();
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { rootMargin: '50px' });
-        
-        observer.observe(redocContainer);
-      } else {
-        // Fallback for older browsers
-        loadRedoc();
-      }
-    </script>
-
-    <!-- Pass apiSpec to the client-side script -->
-    <script
-      type="application/json"
-      id="api-spec"
-      is:inline
-      set:html={JSON.stringify(apiSpec)}
+  <article class="mx-auto max-w-4xl">
+    <Hero 
+      title={apiSpec.info.title}
+      subtitle="API Documentation"
+      description={`Version ${apiSpec.info.version} • Complete API reference and examples`}
     />
+    
+    <ApiDocumentation apiSpec={apiSpec} />
   </article>
 </MainLayout>
