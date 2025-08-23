@@ -6,6 +6,7 @@
   "heroColor2": "#f97316",
   "heroColor3": "#8b5cf6",
   "description": "Fast and efficient documentation for Swift developers",
+  "githubUrl": "https://github.com/apple/swift",
   "theme": {
     "primary": {
       "50": "#fef2f2",

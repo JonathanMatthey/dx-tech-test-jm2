@@ -6,6 +6,7 @@
   "heroColor2": "#3b82f6",
   "heroColor3": "#f59e0b",
   "description": "Financial technology documentation and guides",
+  "githubUrl": "https://github.com/interledger/rafiki",
   "theme": {
     "primary": {
       "50": "#ecfdf5",

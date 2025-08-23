@@ -6,6 +6,7 @@
   "heroColor2": "#dc2626",
   "heroColor3": "#059669",
   "description": "Rapid development documentation for hackathons",
+  "githubUrl": "https://github.com/hackathon-org/docs",
   "theme": {
     "primary": {
       "50": "#f5f3ff",

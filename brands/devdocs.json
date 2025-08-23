@@ -6,6 +6,7 @@
   "heroColor2": "#10b981",
   "heroColor3": "#7c3aed",
   "description": "Developer resources that actually make sense",
+  "githubUrl": "https://github.com/your-org/dx-tech-test",
   "theme": {
     "primary": {
       "50": "#eff6ff",

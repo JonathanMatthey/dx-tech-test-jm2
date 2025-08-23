@@ -1,31 +1,5 @@
-import fs from 'fs';
-import path from 'path';
 import type { Config } from 'tailwindcss';
-
-interface BrandConfig {
-    theme: {
-        primary: string;
-    };
-    accentColor: string;
-    heroColor1: string;
-    heroColor2: string;
-    heroColor3: string;
-}
-
-function loadBrandConfig(): BrandConfig {
-    const brand = process.env.BRAND || 'devdocs';
-    const brandPath = path.join(process.cwd(), 'brands', `${brand.toLowerCase()}.json`);
-
-    try {
-        const brandData = fs.readFileSync(brandPath, 'utf-8');
-        return JSON.parse(brandData) as BrandConfig;
-    } catch (error) {
-        console.warn(`Could not load brand config for "${brand}", falling back to devdocs`);
-        const fallbackPath = path.join(process.cwd(), 'brands', 'devdocs.json');
-        const fallbackData = fs.readFileSync(fallbackPath, 'utf-8');
-        return JSON.parse(fallbackData) as BrandConfig;
-    }
-}
+import { loadBrandConfig } from './src/utils/brand';
 
 const brandConfig = loadBrandConfig();
 
