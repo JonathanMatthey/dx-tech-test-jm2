@@ -20,7 +20,3 @@ export interface BrandConfig {
   };
 }
 
-export interface BrandColors {
-  accent: string;
-  primary: BrandConfig["theme"]["primary"];
-}

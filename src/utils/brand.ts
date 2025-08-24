@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import type { BrandConfig, BrandColors } from "../types/brand";
+import type { BrandConfig } from "../types/brand";
 
 let currentBrand: BrandConfig | null;
 
@@ -39,10 +39,3 @@ export function loadBrandConfig(brandName?: string): BrandConfig {
   }
 }
 
-export function getBrandColors(): BrandColors {
-  const brand = loadBrandConfig();
-  return {
-    accent: brand.accentColor,
-    primary: brand.theme.primary,
-  };
-}
