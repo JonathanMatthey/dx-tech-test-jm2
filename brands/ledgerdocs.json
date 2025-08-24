@@ -1,6 +1,5 @@
 {
   "title": "LedgerDocs",
-  "baseUrl": "/dx-tech-test/ledgerdocs",
   "accentColor": "#059669",
   "description": "Financial technology documentation and guides",
   "githubUrl": "https://github.com/interledger/rafiki",
