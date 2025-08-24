@@ -1,0 +1,44 @@
+---
+interface Props {
+  title: string;
+  Content: any;
+}
+
+const { title, Content } = Astro.props;
+
+// Generate a unique ID for this instance
+const instanceId = `content-${Math.random().toString(36).substring(2, 9)}`;
+---
+
+<div class={instanceId} data-title={title}>
+  <Content />
+</div>
+
+<style define:vars={{ instanceId }}>
+  /* Hide h1 that matches the title using CSS attribute selector */
+  [data-title] h1 {
+    opacity: 1;
+    transition: opacity 0ms;
+  }
+</style>
+
+<script define:vars={{ instanceId }}>
+  // Use immediate execution to prevent flicker
+  (function() {
+    const wrapper = document.querySelector(`.${instanceId}[data-title]`);
+    if (!wrapper) return;
+    
+    const title = wrapper.getAttribute('data-title');
+    const firstH1 = wrapper.querySelector('h1');
+    
+    if (firstH1 && title) {
+      const normalizedTitle = title.trim().toLowerCase();
+      const normalizedH1Text = firstH1.textContent?.trim().toLowerCase();
+      
+      if (normalizedTitle === normalizedH1Text) {
+        // Apply styles immediately without waiting for DOMContentLoaded
+        firstH1.style.cssText = 'display: none !important; visibility: hidden !important; height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important;';
+      }
+    }
+  })();
+</script>

@@ -1,0 +1,173 @@
+---
+import { SITE_TITLE } from "../consts";
+import { loadBrandConfig } from "../utils/brand";
+import GitHubIcon from "./GitHubIcon.astro";
+
+const brandConfig = loadBrandConfig();
+const baseUrl = brandConfig.baseUrl || "";
+const githubUrl = brandConfig.githubUrl || "https://github.com";
+const brandTitle = brandConfig.title || "Documentation";
+---
+
+<header class="sticky top-0 z-50 w-full bg-white border-b-4 border-primary-600">
+  <nav class="max-w-7xl mx-auto px-4 h-16 grid grid-cols-3 items-center">
+    <!-- Logo -->
+    <div>
+      <a
+        href={baseUrl || "/"}
+        class="font-bold text-xl text-gray-900 hover:text-gray-700"
+      >
+        {SITE_TITLE}
+      </a>
+    </div>
+
+    <!-- Middle column - empty on mobile, navigation on desktop -->
+    <div class="lg:hidden"></div>
+    <div class="hidden lg:flex lg:items-center lg:justify-center lg:gap-8">
+      <a
+        href={`${baseUrl}/api-docs`}
+        class="text-gray-700 hover:text-gray-900 font-semibold">API Docs</a
+      >
+      <a
+        href={`${baseUrl}/tutorials`}
+        class="text-gray-700 hover:text-gray-900 font-semibold">Tutorials</a
+      >
+      <a
+        href={`${baseUrl}/blog`}
+        class="text-gray-700 hover:text-gray-900 font-semibold">Blog</a
+      >
+    </div>
+
+    <!-- Right column - Mobile menu button / Desktop social links -->
+    <div class="flex items-center justify-end gap-4">
+      <!-- Mobile menu button -->
+      <button
+        type="button"
+        id="mobile-menu-button"
+        class="lg:hidden p-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+        aria-label="Open main menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg
+          class="h-6 w-6"
+          id="hamburger-icon"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg
+          class="hidden h-6 w-6"
+          id="close-icon"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+      <!-- Desktop social links -->
+      <GitHubIcon 
+        href={githubUrl}
+        class="hidden lg:block text-gray-400 hover:text-gray-700"
+        ariaLabel={`Visit ${brandTitle} GitHub repository`}
+      />
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="hidden lg:hidden" id="mobile-menu">
+    <div class="px-4 pt-2 pb-3 space-y-1 border-b border-gray-100 text-center">
+      <a
+        href={`${baseUrl}/api-docs`}
+        class="block px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+        >API Docs</a
+      >
+      <a
+        href={`${baseUrl}/tutorials`}
+        class="block px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+        >Tutorials</a
+      >
+      <a
+        href={`${baseUrl}/blog`}
+        class="block px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+        >Blog</a
+      >
+    </div>
+    <div class="px-4 py-3 flex gap-4 justify-center">
+      <GitHubIcon 
+        href={githubUrl}
+        class="text-gray-400 hover:text-gray-700"
+        ariaLabel={`Visit ${brandTitle} GitHub repository`}
+      />
+    </div>
+  </div>
+</header>
+
+<script type="module">
+  // Optimize script execution
+  const initNavigation = () => {
+    const mobileMenuButton = document.getElementById("mobile-menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const hamburgerIcon = document.getElementById("hamburger-icon");
+    const closeIcon = document.getElementById("close-icon");
+
+    if (!mobileMenuButton || !mobileMenu) return;
+
+    const toggleMenu = () => {
+      const isOpen = !mobileMenu.classList.contains("hidden");
+
+      mobileMenu.classList.toggle("hidden", isOpen);
+      hamburgerIcon?.classList.toggle("hidden", !isOpen);
+      closeIcon?.classList.toggle("hidden", isOpen);
+      mobileMenuButton.setAttribute("aria-expanded", String(!isOpen));
+      mobileMenuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Open main menu" : "Close main menu"
+      );
+    };
+
+    mobileMenuButton.addEventListener("click", toggleMenu);
+
+    // Close menu when clicking on a link - use event delegation
+    mobileMenu.addEventListener("click", (e) => {
+      if (e.target?.tagName === "A") {
+        toggleMenu();
+      }
+    });
+
+    // Add active state to current page
+    const currentPath = window.location.pathname;
+    const navLinks = document.querySelectorAll(
+      'nav a[href*="/api-docs"], nav a[href*="/tutorials"], nav a[href*="/blog"]'
+    );
+
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href");
+      if (
+        href &&
+        (currentPath === href || currentPath.endsWith(href.split("/").pop()))
+      ) {
+        link.classList.remove("text-gray-700", "hover:text-gray-900");
+        link.classList.add("text-primary-600");
+      }
+    });
+  };
+
+  // Initialize when DOM is ready
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNavigation);
+  } else {
+    initNavigation();
+  }
+</script>

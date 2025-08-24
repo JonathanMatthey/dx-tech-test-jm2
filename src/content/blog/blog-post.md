@@ -1,8 +1,8 @@
 ---
 title: "The Importance of Creating Great Documentation Experiences"
-date: "2023-05-02"
-author: "ChatGPT"
-tags: ["documentation", "user experience", "best practices"]
+description: "Exploring why great documentation experiences matter and how to create them effectively."
+pubDate: "2023-05-02"
+author: "Documentation Team"
 ---
 
 # The Importance of Creating Great Documentation Experiences

@@ -1,0 +1,18 @@
+{
+  "cSpell.words": [
+    "frontmatter",
+    "googlebot",
+    "gstatic",
+    "grayscale",
+    "Segoe",
+    "Roboto"
+  ],
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[astro]": {
+    "editor.defaultFormatter": "astro-build.astro-vscode"
+  }
+}

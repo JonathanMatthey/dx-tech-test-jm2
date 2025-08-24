@@ -1,0 +1,22 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/Hero.astro";
+import ApiDocumentation from "../components/ApiDocumentation.astro";
+import { SITE_TITLE } from "../consts";
+import apiSpec from "../content/api-specs/api-specification.json";
+
+const title = `${apiSpec.info.title} API - ${SITE_TITLE}`;
+const description = "API documentation and specifications";
+---
+
+<MainLayout title={title} description={description}>
+  <article class="mx-auto max-w-4xl">
+    <Hero
+      title={apiSpec.info.title}
+      subtitle="API Documentation"
+      description={`Version ${apiSpec.info.version} • Complete API reference and examples`}
+    />
+
+    <ApiDocumentation apiSpec={apiSpec} />
+  </article>
+</MainLayout>

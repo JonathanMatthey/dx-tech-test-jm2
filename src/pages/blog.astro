@@ -1,0 +1,33 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/Hero.astro";
+import FormattedDate from "../components/FormattedDate.astro";
+import ContentWithoutDuplicateHeading from "../components/ContentWithoutDuplicateHeading.astro";
+import { SITE_TITLE } from "../consts";
+
+// Import the blog post directly
+import { Content, frontmatter } from "../content/blog/blog-post.md";
+
+const { title, description, pubDate, author } = frontmatter;
+---
+
+<MainLayout title={`${title} - ${SITE_TITLE}`} description={description}>
+  <article class="mx-auto max-w-4xl">
+    <Hero title={title} description={description}>
+      <div class="mt-4 text-sm text-gray-500">
+        <FormattedDate date={new Date(pubDate)} />
+        {author && <span class="mx-2">•</span>}
+        {author && <span>by {author}</span>}
+      </div>
+    </Hero>
+
+    <!-- Content Section -->
+    <div class="px-4 pt-6 pb-8 sm:px-6 lg:px-8">
+      <div
+        class="prose prose-gray max-w-none prose-headings:text-gray-900 prose-a:text-primary-600 prose-a:hover:text-primary-700 prose-blockquote:border-l-primary-600"
+      >
+        <ContentWithoutDuplicateHeading title={title} Content={Content} />
+      </div>
+    </div>
+  </article>
+</MainLayout>
