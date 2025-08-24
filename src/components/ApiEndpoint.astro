@@ -1,11 +1,12 @@
 ---
 import { getMethodColor, getStatusColor } from "../utils/apiColors.js";
+import { generateEndpointId } from "../utils/api.js";
 
 const { endpoint } = Astro.props;
 ---
 
 <div
-  id={`${endpoint.method.toLowerCase()}-${endpoint.path.replace(/[^a-zA-Z0-9]/g, "-")}`}
+  id={generateEndpointId(endpoint.method, endpoint.path)}
   class="mb-8 border rounded-lg overflow-hidden"
 >
   <div class="bg-gray-50 p-4 md:p-6 border-b">

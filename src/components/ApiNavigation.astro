@@ -1,5 +1,6 @@
 ---
 import { getMethodColor } from "../utils/apiColors.js";
+import { generateEndpointId } from "../utils/api.js";
 
 const { endpoints } = Astro.props;
 ---
@@ -10,7 +11,7 @@ const { endpoints } = Astro.props;
     {
       endpoints.map((endpoint) => (
         <a
-          href={`#${endpoint.method.toLowerCase()}-${endpoint.path.replace(/[^a-zA-Z0-9]/g, "-")}`}
+          href={`#${generateEndpointId(endpoint.method, endpoint.path)}`}
           class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 text-sm"
         >
           <span
