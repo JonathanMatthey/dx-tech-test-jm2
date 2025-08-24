@@ -2,9 +2,6 @@ export interface BrandConfig {
   title: string;
   baseUrl: string;
   accentColor: string;
-  heroColor1: string;
-  heroColor2: string;
-  heroColor3: string;
   description: string;
   githubUrl?: string;
   theme: {
@@ -25,8 +22,5 @@ export interface BrandConfig {
 
 export interface BrandColors {
   accent: string;
-  hero1: string;
-  hero2: string;
-  hero3: string;
   primary: BrandConfig["theme"]["primary"];
 }

@@ -24,9 +24,6 @@ const config: Config = {
             colors: {
                 primary: brandConfig.theme.primary,
                 accent: brandConfig.accentColor,
-                'hero-1': brandConfig.heroColor1,
-                'hero-2': brandConfig.heroColor2,
-                'hero-3': brandConfig.heroColor3,
             },
         },
     },

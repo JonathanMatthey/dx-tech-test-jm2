@@ -43,9 +43,6 @@ export function getBrandColors(): BrandColors {
   const brand = loadBrandConfig();
   return {
     accent: brand.accentColor,
-    hero1: brand.heroColor1,
-    hero2: brand.heroColor2,
-    hero3: brand.heroColor3,
     primary: brand.theme.primary,
   };
 }

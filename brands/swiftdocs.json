@@ -2,9 +2,6 @@
   "title": "SwiftDocs",
   "baseUrl": "/dx-tech-test/swiftdocs",
   "accentColor": "#dc2626",
-  "heroColor1": "#dc2626",
-  "heroColor2": "#f97316",
-  "heroColor3": "#8b5cf6",
   "description": "Fast and efficient documentation for Swift developers",
   "githubUrl": "https://github.com/apple/swift",
   "theme": {

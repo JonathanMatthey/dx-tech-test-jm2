@@ -2,9 +2,6 @@
   "title": "LedgerDocs",
   "baseUrl": "/dx-tech-test/ledgerdocs",
   "accentColor": "#059669",
-  "heroColor1": "#059669",
-  "heroColor2": "#3b82f6",
-  "heroColor3": "#f59e0b",
   "description": "Financial technology documentation and guides",
   "githubUrl": "https://github.com/interledger/rafiki",
   "theme": {

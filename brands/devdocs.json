@@ -2,9 +2,6 @@
   "title": "DevDocs",
   "baseUrl": "",
   "accentColor": "#2563eb",
-  "heroColor1": "#1e40af",
-  "heroColor2": "#10b981",
-  "heroColor3": "#7c3aed",
   "description": "Developer resources that actually make sense",
   "githubUrl": "https://github.com/interledger",
   "theme": {

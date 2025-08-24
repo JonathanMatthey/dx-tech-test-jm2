@@ -2,9 +2,6 @@
   "title": "ReactDocs",
   "baseUrl": "/dx-tech-test/reactdocs",
   "accentColor": "#0ea5e9",
-  "heroColor1": "#0ea5e9",
-  "heroColor2": "#06b6d4",
-  "heroColor3": "#3b82f6",
   "description": "Modern documentation for React developers",
   "githubUrl": "https://github.com/facebook/react",
   "theme": {
