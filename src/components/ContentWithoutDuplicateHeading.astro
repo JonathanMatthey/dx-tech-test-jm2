@@ -22,7 +22,7 @@ const instanceId = `content-${Math.random().toString(36).substring(2, 9)}`;
   }
 </style>
 
-<script define:vars={{ instanceId }}>
+<script define:vars={{ instanceId }} is:inline>
   // Use immediate execution to prevent flicker
   (function() {
     const wrapper = document.querySelector(`.${instanceId}[data-title]`);
